@@ -1,0 +1,90 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.0003982323385579893 0.9999998479365083 0.0003814943839532874 1.6207993074288962
+  position 0.06408329793978385 -0.18922140691638345 1.5745230464672224
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+}
+E-puck {
+  hidden position_0_0 639.1841992270432
+  hidden position_0_1 569.4362928492076
+  hidden linearVelocity_0 3.209437023460831e-10 -1.6961069128608265e-10 -7.07956424717386e-05
+  hidden angularVelocity_0 1.1818186818188304e-08 2.1104595700979363e-08 -1.9942681447114394e-05
+  hidden rotation_1 0 -1 0 1.7007021052745976
+  hidden linearVelocity_1 0.0010229897326598846 -0.0001888792708582721 0.00011497318900616414
+  hidden angularVelocity_1 -5.382470890290319 3.2354407311133215 -0.035139159509250506
+  hidden rotation_2 0 1 0 3.949615203044792
+  hidden linearVelocity_2 -0.0010229896663751599 0.0001888771884230004 0.00011497238204656631
+  hidden angularVelocity_2 5.382470920419602 -3.2354406776902156 -0.03513922092146591
+  translation -0.4282361520845007 -0.4427747611441027 -0.00014351863417536546
+  rotation -2.737686894700067e-09 -1.4242921266754e-09 -1 -1.0336844568460926
+  controller "Wall_follower"
+}
+Wall {
+  translation 0 0.05 0
+  size 0.5 0.01 0.1
+}
+Wall {
+  translation 0 -0.15 0
+  name "wall(4)"
+  size 0.5 0.01 0.1
+}
+Wall {
+  translation 0.1 0.2 0
+  name "wall(3)"
+  size 0.5 0.01 0.1
+}
+Wall {
+  translation 0.4 -0.35 0
+  rotation 0 0 1 1.57
+  name "wall(2)"
+  size 0.3 0.01 0.1
+}
+Wall {
+  translation 0.45 0.248 0
+  rotation 0 0 1 1.57
+  name "wall(9)"
+  size 0.5 0.01 0.1
+}
+Wall {
+  translation 0.25 -0.27 0
+  rotation 0 0 1 1.57
+  name "wall(5)"
+  size 0.25 0.01 0.1
+}
+Wall {
+  translation -0.25 -0.03 0
+  rotation 0 0 1 1.57
+  name "wall(6)"
+  size 0.25 0.01 0.1
+}
+Wall {
+  translation 0.25 0.13 0
+  rotation 0 0 1 1.57
+  name "wall(7)"
+  size 0.14 0.01 0.1
+}
+Wall {
+  translation -0.15 0.27 0
+  rotation 0 0 1 1.57
+  name "wall(8)"
+  size 0.14 0.01 0.1
+}
+Wall {
+  translation -0.1 -0.4 0
+  name "wall(1)"
+  size 0.8 0.01 0.1
+}
