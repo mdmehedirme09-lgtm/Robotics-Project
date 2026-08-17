@@ -1,0 +1,443 @@
+#VRML_SIM R2023b utf8
+
+# Dobot Magician Lite pick-and-place world.
+# Robot model, kinematics, and layout adapted from the CMU IDeATe course
+# "Robotics for Creative Practice" (16-375/54-375), (c) Garth Zeglin,
+# licensed CC-BY-4.0: http://creativecommons.org/licenses/by/4.0/
+# Source: https://courses.ideate.cmu.edu/16-375/f2023/text/simulations/dobot.html
+#
+# Adapted for this project:
+#   - the external "../protos/pedestal.proto" dependency has been inlined
+#     as a plain Solid box stand (same size: 1 x 0.5 x 0.8 m) so the world
+#     is fully self-contained with no external PROTO files required.
+#   - a second target pad (green) was added so the pick-and-place motion
+#     has a clearly marked destination, matching the controller's
+#     grasp1 -> grasp2 cycle.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/GlossyPaint.proto"
+
+WorldInfo {
+  basicTimeStep 5
+}
+Viewpoint {
+  orientation -0.18474475956838535 0.11228893425794732 0.9763506383749815 1.9974740127447057
+  position 0.1937657109787663 -0.5036934708616577 1.1348369642534586
+}
+Background {
+  skyColor [
+    0.1 0.1 0.1
+  ]
+}
+DirectionalLight {
+  direction -0.4 -0.5 -1
+  intensity 3
+  castShadows TRUE
+}
+RectangleArena {
+  floorSize 2 2
+}
+
+# ------------------------------------------------------------------
+# Pedestal (inlined equivalent of the original pedestal.proto)
+# ------------------------------------------------------------------
+DEF PEDESTAL_SHAPE Solid {
+  translation 0 0 0.4
+  children [
+    Shape {
+      appearance GlossyPaint {
+        baseColor 0.3 0.3 0.3
+      }
+      geometry Box {
+        size 1 0.5 0.8
+      }
+    }
+  ]
+  name "pedestal"
+  boundingObject Box {
+    size 1 0.5 0.8
+  }
+}
+
+# ------------------------------------------------------------------
+# Dobot Magician Lite — 3-DOF core arm (J1 base yaw, J2 shoulder, J3
+# elbow, both implemented as four-bar linkages to keep the end effector
+# vertical) plus a J4 wrist-yaw joint on the suction-cup end effector.
+# ------------------------------------------------------------------
+Robot {
+  translation -0.2 0 0.8
+  children [
+    DEF base Transform {
+      translation 0 0 0.0385
+      children [
+        Shape {
+          appearance GlossyPaint {
+            baseColor 0.180392 0 1
+          }
+          geometry Box {
+            size 0.15 0.15 0.077
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+      }
+      device [
+        PositionSensor {
+          name "joint1"
+        }
+        RotationalMotor {
+          name "motor1"
+          minPosition -2.35
+          maxPosition 2.35
+        }
+      ]
+      endPoint Solid {
+        translation 0 0 0.077
+        children [
+          DEF link1 Transform {
+            translation 0 0 0.03
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.397253 0.535546 1
+                  transparency 0.15
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.1 0.06
+                }
+              }
+            ]
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 0 0.03
+            }
+            device [
+              PositionSensor {
+                name "joint2"
+              }
+              RotationalMotor {
+                name "motor2"
+                minPosition -0.08
+                maxPosition 1.4
+              }
+            ]
+            endPoint Solid {
+              translation 0 0 0.03
+              rotation 0 1 0 0
+              children [
+                DEF link2 Transform {
+                  translation 0 0 0.075
+                  children [
+                    Shape {
+                      appearance GlossyPaint {
+                        baseColor 0.736309 0.796796 1
+                      }
+                      geometry Box {
+                        size 0.012 0.05 0.15
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 1 0
+                    anchor 0 0 0.15
+                  }
+                  endPoint Solid {
+                    translation 0 0 0.15
+                    rotation 0 1 0 0
+                    children [
+                      DEF elbow Transform {
+                        translation 0.025 0 0
+                        rotation 1 0 0 1.5708
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.736309 0.796796 1
+                              transparency 0.15
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.04
+                              radius 0.0425
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 1 0
+                          anchor 0.05 0 0.025
+                        }
+                        device [
+                          PositionSensor {
+                            name "joint3"
+                          }
+                          RotationalMotor {
+                            name "motor3"
+                            minPosition -0.17
+                            maxPosition 1.48
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.05 0 0.025
+                          rotation 0 1 0 0
+                          children [
+                            DEF link3 Transform {
+                              translation 0.075 0 0
+                              children [
+                                Shape {
+                                  appearance GlossyPaint {
+                                    baseColor 0.869856 0.899718 1
+                                  }
+                                  geometry Box {
+                                    size 0.15 0.03 0.012
+                                  }
+                                }
+                              ]
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0 1 0
+                                anchor 0.15 0 0
+                              }
+                              endPoint Solid {
+                                translation 0.15 0 0
+                                rotation 0 1 0 0
+                                children [
+                                  DEF linkEnd Transform {
+                                    translation 0.01 0 -0.0125
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance {
+                                          baseColor 0.869856 0.899718 1
+                                          transparency 0.15
+                                          metalness 0
+                                        }
+                                        geometry Box {
+                                          size 0.09 0.03 0.045
+                                        }
+                                      }
+                                    ]
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 0 1
+                                      anchor 0.04 0 0
+                                    }
+                                    device [
+                                      PositionSensor {
+                                        name "joint4"
+                                      }
+                                      RotationalMotor {
+                                        name "motor4"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0.04 0 -0.035
+                                      children [
+                                        DEF suction Transform {
+                                          translation 0 0 -0.0205
+                                          children [
+                                            Shape {
+                                              appearance GlossyPaint {
+                                              }
+                                              geometry Cylinder {
+                                                height 0.041
+                                                radius 0.005
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        Connector {
+                                          translation 0 0 -0.041
+                                          rotation 0 1 0 1.5708
+                                          name "suction"
+                                          model "suction"
+                                          type "active"
+                                          autoLock TRUE
+                                          rotationTolerance 3.14
+                                          numberOfRotations 0
+                                        }
+                                      ]
+                                      boundingObject USE suction
+                                      physics Physics {
+                                      }
+                                    }
+                                  }
+                                ]
+                                name "end"
+                                boundingObject USE linkEnd
+                                physics Physics {
+                                  density 1500
+                                }
+                              }
+                            }
+                          ]
+                          name "link3A"
+                          boundingObject USE link3
+                          physics Physics {
+                          }
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 1 0
+                          anchor 0.025 0 0
+                        }
+                        endPoint Solid {
+                          translation 0.025 0 0
+                          rotation 0 1 0 0
+                          children [
+                            DEF link3B Transform {
+                              translation 0.075 0 0
+                              children [
+                                Shape {
+                                  appearance GlossyPaint {
+                                    baseColor 0.869856 0.899718 1
+                                  }
+                                  geometry Box {
+                                    size 0.15 0.02 0.01
+                                  }
+                                }
+                              ]
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0 1 0
+                                anchor 0.15 0 0
+                              }
+                              endPoint SolidReference {
+                                solidName "end"
+                              }
+                            }
+                          ]
+                          name "link3B"
+                          boundingObject USE link3B
+                          physics Physics {
+                          }
+                        }
+                      }
+                    ]
+                    name "elbow"
+                    boundingObject USE elbow
+                    physics Physics {
+                      density 1500
+                    }
+                  }
+                }
+              ]
+              name "link2A"
+              boundingObject USE link2
+              physics Physics {
+              }
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0.025 0 0.03
+            }
+            endPoint Solid {
+              translation 0.025 0 0.03
+              rotation 0 1 0 0
+              children [
+                DEF link2B Transform {
+                  translation 0 0 0.075
+                  children [
+                    Shape {
+                      appearance GlossyPaint {
+                        baseColor 0.736309 0.796796 1
+                      }
+                      geometry Box {
+                        size 0.012 0.05 0.15
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 1 0
+                    anchor 0 0 0.15
+                  }
+                  endPoint SolidReference {
+                    solidName "elbow"
+                  }
+                }
+              ]
+              name "link2B"
+              boundingObject USE link2B
+              physics Physics {
+              }
+            }
+          }
+        ]
+        name "link1"
+        boundingObject USE link1
+        physics Physics {
+        }
+      }
+    }
+  ]
+  name "Dobot"
+  boundingObject USE base
+  controller "dobot"
+}
+
+# ------------------------------------------------------------------
+# Object to pick (matches grasp1_pose target in the controller: x=250mm,
+# y=0, table-relative z=-46mm -> world position below)
+# ------------------------------------------------------------------
+Solid {
+  translation 0.05 0 0.805
+  children [
+    Connector {
+      translation 0 0 0.005
+      rotation 0.70710528118436 -3.3905113482557537e-09 0.707108281185553 3.14159
+      model "suction"
+      type "passive"
+      autoLock TRUE
+      rotationTolerance 3.14
+      numberOfRotations 0
+    }
+    DEF box Shape {
+      appearance GlossyPaint {
+        baseColor 1 0 0.0166629
+      }
+      geometry Box {
+        size 0.015 0.015 0.01
+      }
+    }
+  ]
+  boundingObject USE box
+  physics Physics {
+  }
+}
+
+# ------------------------------------------------------------------
+# Visual marker for the place target (matches grasp2_pose in the
+# controller: x=300mm, y=0)
+# ------------------------------------------------------------------
+Solid {
+  translation 0.1 0 0.801
+  name "place_target"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.9 0.2
+        roughness 0.8
+        transparency 0.3
+      }
+      geometry Cylinder {
+        height 0.002
+        radius 0.02
+      }
+    }
+  ]
+}
