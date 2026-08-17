@@ -1,0 +1,63 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.2698324384347589 -0.8661855768042055 -0.42061027294244474 5.0082157688045115
+  position -0.5340237567527387 -0.7022608686880368 1.4107252284086933
+}
+TexturedBackground {
+}
+E-puck {
+  hidden position_0_0 121.34994247187379
+  hidden position_0_1 99.25636514561216
+  hidden linearVelocity_0 0.0030261856407721504 -0.031247407453600246 1.745675033191678e-05
+  hidden angularVelocity_0 -0.002800641655211933 -0.002590410514634593 0.00021362859855567073
+  hidden rotation_1 0 -1 0 4.3137636717179415
+  hidden linearVelocity_1 0.00285176513428886 -0.03120977411839241 1.955691308865858e-05
+  hidden angularVelocity_1 1.5605103728767762 0.14238363101685234 -0.0010209509304495157
+  hidden rotation_2 0 -1 0 1.2745997692612183
+  hidden linearVelocity_2 0.0031465407919431514 -0.031179343518654302 3.1487853976219895e-06
+  hidden angularVelocity_2 1.559000473503652 0.15783975481102472 -0.0001789339405142698
+  translation 0.2418345633118282 -0.27813892296783593 -6.455212364989311e-05
+  rotation 0.0008758093839284376 0.0006874532064068424 0.9999993801828139 -1.4733935966536311
+  controller "LFR"
+  groundSensorsSlot [
+    DistanceSensor {
+      translation 0 0.01 0
+      rotation 0 1 0 1.57
+      name "IR0"
+      type "infra-red"
+    }
+    DEF IR1 DistanceSensor {
+      translation 0 -0.01 0
+      rotation 0 1 0 1.57
+      name "IR1"
+      type "infra-red"
+    }
+  ]
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0 -0.32 0
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../../../../../../../../../Downloads/oval (1).png"
+      ]
+      repeatS FALSE
+      repeatT FALSE
+    }
+    roughness 1
+    metalness 0
+    textureTransform TextureTransform {
+      scale 0.5 0.5
+    }
+  }
+}
